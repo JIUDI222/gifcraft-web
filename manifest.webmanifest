@@ -1,0 +1,16 @@
+{
+  "name": "GifCraft Web",
+  "short_name": "GifCraft",
+  "description": "浏览器本地视频转 GIF、图片转表情包。",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f7f9fc",
+  "theme_color": "#14213d",
+  "icons": [
+    {
+      "src": "/public/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

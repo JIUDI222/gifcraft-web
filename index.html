@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#14213d">
+    <meta name="description" content="GifCraft Web: 浏览器本地视频转 GIF、图片转表情包。">
+    <title>GifCraft Web</title>
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="icon" href="/public/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/src/styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="workspace" aria-labelledby="appTitle">
+        <div class="topbar">
+          <div>
+            <p class="eyebrow">GIFCRAFT WEB</p>
+            <h1 id="appTitle">本地生成 GIF 和表情包</h1>
+          </div>
+          <div class="privacy-pill">素材不上传</div>
+        </div>
+
+        <div class="mode-tabs" role="tablist" aria-label="选择工具">
+          <button class="mode-tab active" type="button" data-mode="video" role="tab" aria-selected="true">视频转 GIF</button>
+          <button class="mode-tab" type="button" data-mode="image" role="tab" aria-selected="false">图片转表情</button>
+        </div>
+
+        <div class="tool-grid">
+          <section class="panel controls-panel" aria-label="参数设置">
+            <div class="mode-panel active" data-panel="video">
+              <label class="file-drop" for="videoInput">
+                <span class="file-title">选择视频</span>
+                <span class="file-subtitle" id="videoName">MP4、MOV、WebM 等浏览器可播放格式</span>
+                <input id="videoInput" type="file" accept="video/*">
+              </label>
+
+              <div class="fields two-cols">
+                <label>
+                  <span>开始秒数</span>
+                  <input id="startSec" type="number" min="0" step="0.1" value="0">
+                </label>
+                <label>
+                  <span>结束秒数</span>
+                  <input id="endSec" type="number" min="0.1" step="0.1" value="3">
+                </label>
+              </div>
+
+              <div class="fields two-cols">
+                <label>
+                  <span>帧率</span>
+                  <select id="fpsSelect">
+                    <option value="6">6 FPS 小体积</option>
+                    <option value="8" selected>8 FPS 微信清晰</option>
+                    <option value="10">10 FPS 更顺</option>
+                    <option value="12">12 FPS 更大</option>
+                  </select>
+                </label>
+                <label>
+                  <span>最长边</span>
+                  <select id="sizeSelect">
+                    <option value="240">240 px 小体积</option>
+                    <option value="320" selected>320 px 微信平衡</option>
+                    <option value="360">360 px 更清晰</option>
+                    <option value="480">480 px 高清</option>
+                  </select>
+                </label>
+              </div>
+
+              <label class="toggle-row">
+                <input id="loopInput" type="checkbox" checked>
+                <span>循环播放</span>
+              </label>
+
+              <button id="makeGif" class="primary-action" type="button" disabled>生成 GIF</button>
+              <button id="compatConvert" class="secondary-action compat-action" type="button" disabled>兼容模式转码后生成</button>
+            </div>
+
+            <div class="mode-panel" data-panel="image">
+              <label class="file-drop" for="imageInput">
+                <span class="file-title">选择图片</span>
+                <span class="file-subtitle" id="imageName">自动中心裁剪成 512 x 512</span>
+                <input id="imageInput" type="file" accept="image/*">
+              </label>
+
+              <div class="fields two-cols">
+                <label>
+                  <span>导出格式</span>
+                  <select id="imageFormat">
+                    <option value="png" selected>PNG 保留透明</option>
+                    <option value="webp">WebP 小体积</option>
+                  </select>
+                </label>
+                <label>
+                  <span>尺寸</span>
+                  <select id="stickerSize">
+                    <option value="240">240 x 240</option>
+                    <option value="512" selected>512 x 512</option>
+                  </select>
+                </label>
+              </div>
+
+              <button id="makeSticker" class="primary-action" type="button" disabled>生成表情包</button>
+            </div>
+
+            <div class="status-box" aria-live="polite">
+              <div class="progress-track"><div id="progressBar" class="progress-bar"></div></div>
+              <p id="statusText">选择文件后开始处理。</p>
+            </div>
+          </section>
+
+          <section class="panel preview-panel" aria-label="预览与结果">
+            <div class="preview-stage" id="previewStage">
+              <video id="videoPreview" playsinline muted controls hidden></video>
+              <img id="imagePreview" alt="预览" hidden>
+              <div id="emptyPreview" class="empty-preview">预览会显示在这里</div>
+            </div>
+
+            <div class="result-row">
+              <div>
+                <p class="result-label">输出结果</p>
+                <p id="resultMeta" class="result-meta">暂无文件</p>
+              </div>
+              <div class="result-actions">
+                <a id="downloadLink" class="secondary-action disabled" href="#" download>下载</a>
+                <button id="shareButton" class="secondary-action" type="button" disabled>分享</button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <canvas id="workCanvas" hidden></canvas>
+    <script type="module" src="/src/app.js"></script>
+  </body>
+</html>
