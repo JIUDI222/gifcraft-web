@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "build": "node scripts/build-vercel.mjs",
     "serve": "node server.mjs",
     "check": "node --check server.mjs && node --check src/gif-encoder.js && node --check src/app.js"
   }
