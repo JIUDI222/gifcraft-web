@@ -19,6 +19,19 @@
           "value": "application/wasm"
         }
       ]
+    },
+    {
+      "source": "/public/downloads/(.*).apk",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/vnd.android.package-archive"
+        },
+        {
+          "key": "Content-Disposition",
+          "value": "attachment"
+        }
+      ]
     }
   ]
 }

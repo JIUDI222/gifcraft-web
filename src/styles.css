@@ -56,6 +56,15 @@ select {
   padding: 4px 0 2px;
 }
 
+.topbar-actions {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
 .eyebrow {
   margin: 0 0 8px;
   color: var(--accent);
@@ -72,7 +81,6 @@ h1 {
 }
 
 .privacy-pill {
-  flex: 0 0 auto;
   border: 1px solid rgba(17, 168, 160, 0.35);
   color: #0d7771;
   background: rgba(17, 168, 160, 0.09);
@@ -80,6 +88,49 @@ h1 {
   padding: 9px 13px;
   font-size: 13px;
   font-weight: 700;
+}
+
+.download-pill {
+  border: 1px solid rgba(255, 107, 74, 0.35);
+  color: #b93e23;
+  background: rgba(255, 107, 74, 0.09);
+  border-radius: 999px;
+  padding: 9px 13px;
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.app-download {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border: 1px solid rgba(255, 107, 74, 0.25);
+  border-radius: 8px;
+  background: #fff7f3;
+  padding: 14px 16px;
+}
+
+.download-label {
+  margin: 0 0 4px;
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+}
+
+.download-title {
+  margin: 0;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.45;
+}
+
+.app-download-button {
+  flex: 0 0 auto;
+  min-height: 42px;
 }
 
 .mode-tabs {
@@ -360,9 +411,14 @@ h1 {
   }
 
   .topbar,
+  .app-download,
   .result-row {
     flex-direction: column;
     align-items: stretch;
+  }
+
+  .topbar-actions {
+    justify-content: flex-start;
   }
 
   .mode-tabs {

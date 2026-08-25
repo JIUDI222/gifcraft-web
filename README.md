@@ -6,6 +6,12 @@
 
 兼容模式不会上传素材，但首次需要加载约 32MB 的 WASM 核心，手机上会比较慢，也可能因为内存不足失败。它是兜底方案，不是默认路径。
 
+页面也提供安卓测试版 APK 下载入口，文件位于：
+
+```text
+public/downloads/gifcraft-android-debug.apk
+```
+
 ## 本地运行
 
 ```powershell
@@ -54,7 +60,7 @@ start-lan.bat
 
 1. 把 `GifCraftWeb` 目录上传到 GitHub 仓库。
 2. 在 Cloudflare Pages 或 Vercel 新建项目，连接这个仓库。
-3. 构建命令留空，输出目录填项目根目录。
+3. 构建命令填 `npm run build`，输出目录填 `dist`。
 4. 部署完成后平台会给一个公网 HTTPS 网址。
 
 不要上传 `node_modules`。本项目运行不依赖它，`.gitignore` 已经排除该目录。
@@ -62,13 +68,13 @@ start-lan.bat
 如果平台要求构建配置：
 
 ```text
-Build command: 留空
-Output directory: /
+Build command: npm run build
+Output directory: dist
 ```
 
 ## 使用建议
 
-视频转 GIF 默认参数适合微信优先：3 秒以内、8 FPS、360 px。若文件太大，优先降到 320 px 或缩短片段，再考虑降到 240 px。
+视频转 GIF 默认参数适合微信优先：3 秒以内、8 FPS、320 px。若文件太大，优先缩短片段，再考虑降到 240 px 或 6 FPS。
 
 网页端能力取决于浏览器。Chrome/Edge/Android 浏览器通常表现最好；iPhone Safari 对视频格式、文件分享和下载行为可能更挑。
 
@@ -82,6 +88,7 @@ src/app.js          交互、视频抽帧、图片裁剪
 src/gif-encoder.js  浏览器端 GIF89a 编码器
 src/styles.css      样式
 public/vendor/ffmpeg 兼容模式的 ffmpeg.wasm 运行文件
+public/downloads 安卓测试版 APK 下载文件
 sw.js               PWA 离线缓存
 server.mjs          本地静态服务器
 ```

@@ -43,10 +43,12 @@ start-public-preview.bat
 
 ```text
 Framework Preset: Other
-Build Command: 留空
-Output Directory: 留空或 .
+Build Command: npm run build
+Output Directory: dist
 Install Command: 留空或默认
 ```
+
+当前仓库已经包含 `vercel.json`，正常情况下 Vercel 会自动读取这些设置。
 
 部署后先测试：
 
@@ -54,6 +56,7 @@ Install Command: 留空或默认
 /
 /src/app.js
 /public/vendor/ffmpeg/core/ffmpeg-core.wasm
+/public/downloads/gifcraft-android-debug.apk
 ```
 
 其中 wasm 文件应该能正常下载，响应类型最好是 `application/wasm`。
