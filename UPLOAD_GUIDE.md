@@ -56,7 +56,7 @@ Install Command: 留空或默认
 /
 /src/app.js
 /public/vendor/ffmpeg/core/ffmpeg-core.wasm
-/public/downloads/gifcraft-android-debug.apk
+/public/downloads/gifcraft-android-v1.0.0.apk
 ```
 
-其中 wasm 文件应该能正常下载，响应类型最好是 `application/wasm`。
+其中 wasm 文件应该能正常下载，响应类型最好是 `application/wasm`；APK 应直接触发下载。

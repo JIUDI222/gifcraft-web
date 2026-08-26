@@ -6,10 +6,19 @@
 
 兼容模式不会上传素材，但首次需要加载约 32MB 的 WASM 核心，手机上会比较慢，也可能因为内存不足失败。它是兜底方案，不是默认路径。
 
-页面也提供安卓测试版 APK 下载入口，文件位于：
+页面也提供安卓正式版 APK 下载入口，文件位于：
 
 ```text
-public/downloads/gifcraft-android-debug.apk
+public/downloads/gifcraft-android-v1.0.0.apk
+```
+
+当前 APK 信息：
+
+```text
+Version: 1.0.0
+Package: com.jiudi.gifcraft
+Size: 1.47 MB
+SHA256: 47E42C5EF806B54CAE6AC9E77011E5506B3A891D627A2EEF3424B770F8D15F6C
 ```
 
 ## 本地运行
@@ -88,7 +97,7 @@ src/app.js          交互、视频抽帧、图片裁剪
 src/gif-encoder.js  浏览器端 GIF89a 编码器
 src/styles.css      样式
 public/vendor/ffmpeg 兼容模式的 ffmpeg.wasm 运行文件
-public/downloads 安卓测试版 APK 下载文件
+public/downloads 安卓正式版 APK 下载文件
 sw.js               PWA 离线缓存
 server.mjs          本地静态服务器
 ```
